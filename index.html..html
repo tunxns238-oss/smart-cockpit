@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080a0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cockpit">
+<title>Smart Cockpit</title>
+<style>
+:root{color-scheme:dark;--bg:#080a0f;--panel:#151922;--panel2:#1d2330;--muted:#929baa;--blue:#70a7ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#202a3b 0%,var(--bg) 58%);color:#f5f7fb;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 20px env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:center}
+main{width:min(100%,1000px);padding:14px 0 22px}
+.top{display:flex;justify-content:space-between;align-items:center;margin:0 4px 22px}
+.clock{font-size:clamp(36px,7vw,64px);font-weight:650;letter-spacing:-2px;line-height:1}
+.date{color:var(--muted);font-size:13px;margin-top:7px}
+.weather{font-size:14px;color:#dce5f5;text-align:right}
+.weather strong{display:block;font-size:24px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{background:linear-gradient(145deg,#1b202b,#121620);border:1px solid #ffffff10;border-radius:20px;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:#f5f7fb;box-shadow:0 8px 24px #0003;transition:transform .12s}
+.tile:active{transform:scale(.97)}
+.symbol{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#ffffff10;color:var(--blue);font-size:24px;font-weight:600}
+.tile span:last-child{font-size:13px;font-weight:550}
+.bottom{margin-top:14px;background:linear-gradient(145deg,#1b202b,#121620);border:1px solid #ffffff10;border-radius:20px;padding:15px 18px;display:flex;align-items:center;gap:14px}
+.note{min-width:0;flex:1}.note strong{font-size:14px}.note small{display:block;color:var(--muted);margin-top:4px;font-size:12px}
+.controls{display:flex;gap:10px}.controls a{color:#fff;text-decoration:none;background:#ffffff12;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-size:17px}
+.footer{text-align:center;color:#687284;font-size:11px;margin-top:13px}
+@media(max-width:520px){body{padding-left:12px;padding-right:12px}.grid{gap:8px}.tile{min-height:88px;border-radius:16px;gap:7px}.symbol{width:35px;height:35px;border-radius:11px;font-size:20px}.tile span:last-child{font-size:11px}.bottom{padding:12px}.top{margin-bottom:16px}}
+@media(orientation:portrait){main{max-width:650px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div><div class="clock" id="clock">--:--</div><div class="date" id="date">Đang tải ngày…</div></div>
+    <div class="weather"><strong>SMART</strong>COCKPIT · iPhone</div>
+  </header>
+  <section class="grid" aria-label="Ứng dụng">
+    <a class="tile" href="comgooglemaps://" data-fallback="https://maps.google.com"><span class="symbol">↗</span><span>Google Maps</span></a>
+    <a class="tile" href="maps://" data-fallback="https://maps.apple.com"><span class="symbol">⌖</span><span>Bản đồ</span></a>
+    <a class="tile" href="spotify://" data-fallback="https://open.spotify.com"><span class="symbol">♫</span><span>Spotify</span></a>
+    <a class="tile" href="tel:" data-fallback="tel:"><span class="symbol">☎</span><span>Điện thoại</span></a>
+    <a class="tile" href="sms:" data-fallback="sms:"><span class="symbol">▤</span><span>Tin nhắn</span></a>
+    <a class="tile" href="shortcuts://"><span class="symbol">◎</span><span>Phím tắt Camera</span></a>
+    <a class="tile" href="music://" data-fallback="https://music.apple.com"><span class="symbol">♫</span><span>Apple Music</span></a>
+    <a class="tile" href="https://www.google.com" ><span class="symbol">◎</span><span>Trình duyệt</span></a>
+    <a class="tile" href="App-prefs:" data-fallback="App-prefs:"><span class="symbol">⚙</span><span>Cài đặt</span></a>
+    <a class="tile" href="shortcuts://" data-fallback="shortcuts://"><span class="symbol">⌘</span><span>Phím tắt</span></a>
+    <a class="tile" href="https://www.youtube.com"><span class="symbol">▶</span><span>YouTube</span></a>
+    <a class="tile" href="https://www.google.com/search?q=weather+hanoi"><span class="symbol">☼</span><span>Thời tiết</span></a>
+  </section>
+  <section class="bottom">
+    <div class="symbol">♫</div>
+    <div class="note"><strong>Trung tâm âm nhạc</strong><small>Mở Spotify hoặc Apple Music để phát nhạc</small></div>
+    <div class="controls"><a href="spotify://" aria-label="Spotify">♫</a><a href="music://" aria-label="Apple Music">▶</a></div>
+  </section>
+  <div class="footer">BẢNG ĐIỀU KHIỂN CÁ NHÂN · Dừng xe trước khi thao tác</div>
+</main>
+<script>
+const clock=document.getElementById('clock'),date=document.getElementById('date');
+function tick(){const n=new Date();clock.textContent=n.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',hour12:false});date.textContent=n.toLocaleDateString('vi-VN',{weekday:'long',day:'2-digit',month:'long'});}
+tick();setInterval(tick,15000);
+</script>
+</body></html>
